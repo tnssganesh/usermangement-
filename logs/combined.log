@@ -1,0 +1,38 @@
+{"level":"info","message":"Server running in development mode on port 3000","timestamp":"2025-12-16 14:21:42"}
+{"level":"info","message":"Access endpoints at: http://localhost:3000","timestamp":"2025-12-16 14:21:42"}
+{"level":"info","message":"Connected to the SQLite database at C:\\Users\\SAI\\OneDrive\\Desktop\\User Mangement\\database\\user-management.db.","timestamp":"2025-12-16 14:21:42"}
+{"level":"info","message":"Managers table checked/created.","timestamp":"2025-12-16 14:21:42"}
+{"level":"info","message":"Users table checked/created.","timestamp":"2025-12-16 14:21:42"}
+{"level":"info","message":"Manager prefilled with ID: 5a67b8c9-d0e1-4f23-g456-h789i0j1k2l3","timestamp":"2025-12-16 14:21:42"}
+{"errors":[{"key":"full_name","message":"full_name is required."},{"key":"mob_num","message":"mob_num is required."},{"key":"pan_num","message":"pan_num is required."},{"key":"manager_id","message":"manager_id is required."}],"level":"error","message":"Validation failed for /create_user","payload":{"email":"dummy.user@test.com","firstName":"Dummy","lastName":"User","password":"mysecretpassword"},"timestamp":"2025-12-16 14:31:15"}
+{"level":"info","message":"Server running in development mode on port 3000","timestamp":"2025-12-16 14:55:24"}
+{"level":"info","message":"Access endpoints at: http://localhost:3000","timestamp":"2025-12-16 14:55:24"}
+{"level":"info","message":"Connected to the SQLite database at C:\\Users\\SAI\\OneDrive\\Desktop\\User Mangement\\database\\user-management.db.","timestamp":"2025-12-16 14:55:24"}
+{"level":"info","message":"Managers table checked/created.","timestamp":"2025-12-16 14:55:24"}
+{"level":"info","message":"Users table checked/created.","timestamp":"2025-12-16 14:55:24"}
+{"errors":[{"key":"full_name","message":"full_name is required."},{"key":"mob_num","message":"mob_num is required."},{"key":"pan_num","message":"pan_num is required."},{"key":"manager_id","message":"manager_id is required."}],"level":"error","message":"Validation failed for /create_user","payload":{"email":"atlas.dev@example.com","firstName":"Atlas","lastName":"Developer","password":"SuperSecurePassword123","role":"user"},"timestamp":"2025-12-16 14:55:31"}
+{"errors":[{"key":"manager_id","message":"manager_id must be a valid UUID v4 format."}],"level":"error","message":"Validation failed for /create_user","payload":{"full_name":"John Doe","manager_id":"5a67b8c9-d0e1-4f23-g456-h789i0j1k2l3","mob_num":"+911234567890","pan_num":"ABCDE1234F"},"timestamp":"2025-12-16 15:03:45"}
+{"level":"info","message":"Server running in development mode on port 3000","timestamp":"2025-12-16 15:08:22"}
+{"level":"info","message":"Access endpoints at: http://localhost:3000","timestamp":"2025-12-16 15:08:22"}
+{"level":"info","message":"Connected to the SQLite database at C:\\Users\\SAI\\OneDrive\\Desktop\\User Mangement\\database\\user-management.db.","timestamp":"2025-12-16 15:08:22"}
+{"level":"info","message":"Managers table checked/created.","timestamp":"2025-12-16 15:08:22"}
+{"level":"info","message":"Users table checked/created.","timestamp":"2025-12-16 15:08:22"}
+{"errors":[{"key":"manager_id","message":"manager_id must be a valid UUID v4 format."}],"level":"error","message":"Validation failed for /create_user","payload":{"full_name":"John Doe","manager_id":"5a67b8c9-d0e1-4f23-g456-h789i0j1k2l3","mob_num":"+911234567890","pan_num":"ABCDE1234F"},"timestamp":"2025-12-16 15:08:28"}
+{"errors":[{"key":"manager_id","message":"must be a valid GUID"}],"level":"error","message":"Validation failed for /get_users","payload":{"manager_id":"5a67b8c9-d0e1-4f23-g456-h789i0j1k2l3"},"timestamp":"2025-12-16 15:09:18"}
+{"errors":[{"key":"manager_id","message":"must be a valid GUID"}],"level":"error","message":"Validation failed for /get_users","payload":{"manager_id":"5a67b8c9-d0e1-4f23-g456-h789i0j1k2l3"},"timestamp":"2025-12-16 15:09:58"}
+{"level":"warn","message":"Manager check failed: Manager ID 5a67b8c9-d0e1-4f23-8456-c789a0b1c2d3 is inactive or does not exist.","timestamp":"2025-12-16 15:11:40"}
+{"level":"warn","message":"Manager check failed: Manager ID 5a67b8c9-d0e1-4f23-8456-c789a0b1c2d3 is inactive or does not exist.","timestamp":"2025-12-16 15:13:55"}
+{"level":"info","message":"Server running in development mode on port 3000","timestamp":"2025-12-16 15:24:18"}
+{"level":"info","message":"Access endpoints at: http://localhost:3000","timestamp":"2025-12-16 15:24:18"}
+{"level":"info","message":"Connected to the SQLite database at C:\\Users\\SAI\\OneDrive\\Desktop\\User Mangement\\database\\user-management.db.","timestamp":"2025-12-16 15:24:18"}
+{"level":"info","message":"Managers table checked/created.","timestamp":"2025-12-16 15:24:18"}
+{"level":"info","message":"Users table checked/created.","timestamp":"2025-12-16 15:24:18"}
+{"level":"warn","message":"Manager check failed: Manager ID 5a67b8c9-d0e1-4f23-8456-c789a0b1c2d3 is inactive or does not exist.","timestamp":"2025-12-16 15:24:24"}
+{"level":"warn","message":"Manager check failed: Manager ID 5a67b8c9-d0e1-4f23-8456-c789a0b1c2d3 is inactive or does not exist.","timestamp":"2025-12-16 15:24:26"}
+{"level":"info","message":"Attempting to retrieve users with filters: {\"full_name\":\"Alice Johnson\",\"mob_num\":\"+919876543210\",\"pan_num\":\"APBCJ0001Z\",\"manager_id\":\"5a67b8c9-d0e1-4f23-8456-c789a0b1c2d3\"}","timestamp":"2025-12-16 15:24:58"}
+{"level":"warn","message":"Manager check failed: Manager ID 5a67b8c9-d0e1-4f23-8456-c789a0b1c2d3 is inactive or does not exist.","timestamp":"2025-12-16 15:25:47"}
+{"level":"info","message":"Server running in development mode on port 3000","timestamp":"2025-12-16 15:28:24"}
+{"level":"info","message":"Access endpoints at: http://localhost:3000","timestamp":"2025-12-16 15:28:24"}
+{"level":"info","message":"Connected to the SQLite database at C:\\Users\\SAI\\OneDrive\\Desktop\\User Mangement\\database\\user-management.db.","timestamp":"2025-12-16 15:28:24"}
+{"level":"info","message":"Managers table checked/created.","timestamp":"2025-12-16 15:28:24"}
+{"level":"info","message":"Users table checked/created.","timestamp":"2025-12-16 15:28:24"}
