@@ -9,7 +9,7 @@ const createUser = async (req, res, next) => {
     // req.validatedBody contains the data passed after validation, 
     // including cleaned mobile and formatted PAN.
     const userData = req.validatedBody;
-    
+    console.log(userData);
     logger.info(`Attempting to create user: ${userData.full_name}`);
     
     try {

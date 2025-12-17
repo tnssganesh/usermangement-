@@ -1,162 +1,190 @@
 // models/userModel.js
 const { v4: uuidv4 } = require('uuid');
-const db = require('../config/db'); // Placeholder for actual SQLite connection
+const db = require('../config/db'); 
 const logger = require('../utils/logger');
-
-// --- Helper for Mock Data (Replace with real DB functions) ---
-const users = []; 
-const managers = [{ manager_id: 'manager-uuid-1', is_active: true }]; // Sample manager data
-
-// Mock function to check manager status (used in validation, but defined here for completeness)
-db.getManagerStatus = async (managerId) => {
-    // Replace with a real DB query: SELECT is_active FROM managers WHERE manager_id = ?
-    return managers.find(m => m.manager_id === managerId);
-};
-// -----------------------------------------------------------
 
 class UserModel {
 
-    /**
-     * Creates a new user record in the database.
-     */
     static async create(userData) {
-        const user = {
-            user_id: uuidv4(),
-            full_name: userData.full_name,
-            mob_num: userData.cleaned_mob_num, // Use the cleaned number
-            pan_num: userData.formatted_pan_num, // Use the formatted PAN
-            manager_id: userData.manager_id,
-            created_at: new Date().toISOString(),
-            updated_at: new Date().toISOString(),
-            is_active: true, // [cite: 26]
-        };
+        const user_id = uuidv4();
+        const now = new Date().toISOString();
+        
+        const sql = `
+            INSERT INTO users (user_id, full_name, mob_num, pan_num, manager_id, created_at, updated_at, is_active)
+            VALUES (?, ?, ?, ?, ?, ?, ?, 1)
+        `;
+        const params = [
+    user_id, 
+    userData.full_name, 
+    userData.mob_num, // Changed from cleaned_mob_num
+    userData.pan_num, // Changed from formatted_pan_num
+    userData.manager_id, 
+    now, 
+    now
+];
 
         try {
-            // Placeholder: Replace with actual DB INSERT statement
-            // e.g., await db.run('INSERT INTO users (...) VALUES (...)', [...values]);
-            users.push(user);
-            logger.info(`User created successfully: ${user.user_id}`);
-            return { user_id: user.user_id };
+            await db.run(sql, params);
+            logger.info(`User created successfully: ${user_id}`);
+            return { user_id: user_id };
 
         } catch (error) {
-            logger.error(`Database error during user creation: ${error.message}`, { user: user });
-            throw new Error('Database insertion failed.');
+            // CRITICAL FIX: Handle unique constraint errors (409 Conflict)
+            if (error.message.includes('UNIQUE constraint failed')) {
+                const field = error.message.includes('mob_num') ? 'Mobile Number' : 'PAN Number';
+                const clientError = new Error(`${field} already exists. Cannot create duplicate user.`);
+                clientError.status = 409; 
+                throw clientError;
+            }
+            logger.error(`Database error during user creation: ${error.message}`, { error, userData });
+            throw new Error('Internal Database Error.');
         }
     }
 
-    /**
-     * Retrieves users based on optional filters.
-     */
     static async find(filters) {
+        let sql = 'SELECT user_id, full_name, mob_num, pan_num, manager_id, created_at, updated_at FROM users WHERE is_active = 1';
+        const params = [];
+        
+        // Build WHERE clauses based on provided filters
+        if (filters.user_id) { 
+            sql += ' AND user_id = ?';
+            params.push(filters.user_id);
+        } else if (filters.mob_num) {
+            // Assuming mob_num filter is already cleaned in middleware if necessary, but 
+            // the validation layer should handle cleaning for the create/update process.
+            sql += ' AND mob_num = ?';
+            params.push(filters.mob_num);
+        } else if (filters.manager_id) { 
+            sql += ' AND manager_id = ?';
+            params.push(filters.manager_id);
+        }
+
+        sql += ' ORDER BY created_at DESC';
+
         try {
-            // Placeholder: Replace with actual DB SELECT statement with WHERE clause
-            let results = users;
-
-            if (filters.user_id) { // [cite: 39]
-                results = results.filter(u => u.user_id === filters.user_id);
-            } else if (filters.mob_num) { // [cite: 39]
-                // Need to clean the input mob_num first if it has prefixes
-                // For simplicity here, assuming input is already cleaned 10-digit number
-                results = results.filter(u => u.mob_num === filters.mob_num);
-            } else if (filters.manager_id) { // [cite: 40]
-                results = results.filter(u => u.manager_id === filters.manager_id);
-            }
-            // If no filters, return all (results = users) [cite: 38]
-
-            // In a real app, this would return the result from the DB query.
+            const results = await db.all(sql, params);
             return results; 
         } catch (error) {
-            logger.error(`Database error during user retrieval: ${error.message}`, { filters: filters });
+            logger.error(`Database error during user retrieval: ${error.message}`, { filters, error });
             throw new Error('Database retrieval failed.');
         }
     }
 
-    /**
-     * Deletes a user by user_id or mob_num.
-     */
     static async delete(data) {
-        // Placeholder: Replace with actual DB DELETE statement or soft delete logic
         const key = data.user_id ? 'user_id' : 'mob_num';
         const value = data.user_id || data.mob_num;
-
+        
+        // IMPORTANT: We need to find the active record based on the unique mob_num/user_id combo
+        const checkSql = `SELECT user_id FROM users WHERE ${key} = ? AND is_active = 1`;
+        
         try {
-            // Find index to simulate check if user exists
-            const index = users.findIndex(u => u[key] === value);
+            const user = await db.get(checkSql, [value]);
 
-            if (index === -1) {
-                return false; // User not found [cite: 54]
+            if (!user) {
+                return false; 
             }
 
-            // Placeholder: Execute DB DELETE
-            users.splice(index, 1);
-            logger.info(`User successfully deleted by ${key}: ${value}`);
-            return true;
+            // Perform the logical/soft delete by setting is_active = 0
+            // Although the assignment says 'deleting users', using soft delete for integrity
+            const deleteSql = `UPDATE users SET is_active = 0, updated_at = ? WHERE user_id = ? AND is_active = 1`; 
+            const now = new Date().toISOString();
+            const result = await db.run(deleteSql, [now, user.user_id]);
+            
+            logger.info(`User successfully soft-deleted: ${user.user_id}`);
+            return result.changes > 0;
 
         } catch (error) {
-            logger.error(`Database error during user deletion: ${error.message}`, { key: key, value: value });
+            logger.error(`Database error during user deletion: ${error.message}`, { key: key, value: value, error });
             throw new Error('Database deletion failed.');
         }
     }
 
-    /**
-     * Updates one or more users based on the update data.
-     */
+    // CRITICAL FIX: Implement Update Logic with Transaction
     static async update(userIds, updateData, cleanedMobile, formattedPan) {
-        const updateFields = { ...updateData, updated_at: new Date().toISOString() };
+        const updateFields = { updated_at: new Date().toISOString() };
         
-        // Use cleaned/formatted data if they exist in the request body (from validation middleware)
-        if (cleanedMobile) {
-            updateFields.mob_num = cleanedMobile;
+        if (cleanedMobile) updateFields.mob_num = cleanedMobile;
+        if (formattedPan) updateFields.pan_num = formattedPan;
+        for (const [key, val] of Object.entries(updateData)) {
+            if (key !== 'mob_num' && key !== 'pan_num') {
+                updateFields[key] = val;
+            }
         }
-        if (formattedPan) {
-            updateFields.pan_num = formattedPan;
-        }
-
+        
+        const isManagerUpdate = Object.prototype.hasOwnProperty.call(updateFields, 'manager_id');
         const updatedUserIds = [];
 
+        await db.beginTransaction(); // <-- START TRANSACTION
         try {
             for (const userId of userIds) {
-                const userIndex = users.findIndex(u => u.user_id === userId);
+                const currentRecord = await db.get('SELECT * FROM users WHERE user_id = ? AND is_active = 1', [userId]);
 
-                if (userIndex === -1) {
-                    logger.warn(`Update failed: User ID ${userId} not found.`);
-                    continue; // Skip if user not found
+                if (!currentRecord) {
+                    logger.warn(`Update skipped: User ID ${userId} not found or is inactive.`);
+                    continue; 
                 }
 
-                // Special handling for manager_id update [cite: 73]
-                if (updateFields.manager_id && users[userIndex].manager_id !== updateFields.manager_id) {
-                    // Mark current entry as is_active=false [cite: 73]
-                    // In a real DB, this might be an 'archive' operation or history log.
-                    users[userIndex].is_active = false;
-                    logger.info(`User ID ${userId}: Old manager entry marked inactive.`);
+                if (isManagerUpdate && currentRecord.manager_id !== updateFields.manager_id) {
+                    // Manager Transfer Logic: Archive old entry and insert new one
                     
-                    // Create a new entry with the updated manager_id [cite: 73]
-                    const newUserEntry = {
-                        ...users[userIndex], // Copy all data
-                        user_id: users[userIndex].user_id, // Keep the same user_id
-                        manager_id: updateFields.manager_id,
-                        created_at: new Date().toISOString(), // New creation time for the new entry
-                        updated_at: new Date().toISOString(),
-                        is_active: true,
+                    // 1. Mark old active entry as inactive
+                    await db.run('UPDATE users SET is_active = 0, updated_at = ? WHERE user_id = ? AND is_active = 1', [updateFields.updated_at, userId]);
+                    
+                    // 2. Create new active entry (history record)
+                    const newEntry = {
+                        ...currentRecord, 
+                        ...updateFields, 
+                        created_at: updateFields.updated_at, // Use updated_at as new created_at for history
+                        updated_at: updateFields.updated_at,
+                        is_active: 1, 
                     };
-                    users.push(newUserEntry);
-                    updatedUserIds.push(userId);
-                    logger.info(`User ID ${userId}: New manager entry created.`);
+
+                    const insertSql = `
+                        INSERT INTO users (user_id, full_name, mob_num, pan_num, manager_id, created_at, updated_at, is_active)
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                    `;
+                    const insertParams = [
+                        newEntry.user_id, newEntry.full_name, newEntry.mob_num, newEntry.pan_num,
+                        newEntry.manager_id, newEntry.created_at, newEntry.updated_at, newEntry.is_active
+                    ];
+                    await db.run(insertSql, insertParams);
 
                 } else {
-                    // Standard update for other fields (including if manager_id is not changed)
-                    users[userIndex] = { ...users[userIndex], ...updateFields };
-                    updatedUserIds.push(userId);
+                    // Standard Update: Modify the existing active entry
+                    const setClauses = [];
+                    const params = [];
+                    for (const [key, val] of Object.entries(updateFields)) {
+                        setClauses.push(`${key} = ?`);
+                        params.push(val);
+                    }
+                    
+                    if (setClauses.length > 0) {
+                        const sql = `UPDATE users SET ${setClauses.join(', ')} WHERE user_id = ? AND is_active = 1`;
+                        params.push(userId);
+                        await db.run(sql, params);
+                    }
                 }
+
+                updatedUserIds.push(userId);
             }
 
-            // Placeholder: Execute DB UPDATE/INSERT operations
-            logger.info(`Successfully processed updates for ${updatedUserIds.length} users.`);
+            await db.commitTransaction(); // <-- COMMIT
+            logger.info(`Transaction successful. Updated ${updatedUserIds.length} users.`);
             return updatedUserIds;
 
         } catch (error) {
-            logger.error(`Database error during user update: ${error.message}`, { userIds: userIds, updateData: updateData });
-            throw new Error('Database update failed.');
+            await db.rollbackTransaction(); // <-- ROLLBACK
+            logger.error(`Transaction failed during user update: ${error.message}`, { userIds, updateData, error });
+            
+            // Handle unique constraint errors during update
+            if (error.message.includes('SQLITE_CONSTRAINT: UNIQUE')) {
+                const field = error.message.includes('mob_num') ? 'Mobile Number' : 'PAN Number';
+                const clientError = new Error(`Update failed: ${field} already exists for another active user.`);
+                clientError.status = 409; 
+                throw clientError;
+            }
+            if (error.status) throw error; // Re-throw client error from validation/manager check
+            throw new Error('Internal Database Update Error.');
         }
     }
 }

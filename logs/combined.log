@@ -36,3 +36,100 @@
 {"level":"info","message":"Connected to the SQLite database at C:\\Users\\SAI\\OneDrive\\Desktop\\User Mangement\\database\\user-management.db.","timestamp":"2025-12-16 15:28:24"}
 {"level":"info","message":"Managers table checked/created.","timestamp":"2025-12-16 15:28:24"}
 {"level":"info","message":"Users table checked/created.","timestamp":"2025-12-16 15:28:24"}
+{"level":"info","message":"Server running in development mode on port 3000","timestamp":"2025-12-16 15:44:43"}
+{"level":"info","message":"Access endpoints at: http://localhost:3000","timestamp":"2025-12-16 15:44:43"}
+{"level":"info","message":"Connected to the SQLite database at C:\\Users\\SAI\\OneDrive\\Desktop\\User Mangement\\database\\user-management.db.","timestamp":"2025-12-16 15:44:43"}
+{"level":"error","message":"Database initialization error: SQLITE_ERROR: near \".\": syntax error","stack":"Error: SQLITE_ERROR: near \".\": syntax error\n--> in Database#run('CREATE TABLE IF NOT EXISTS managers (...)', [], [Function (anonymous)])\n    at C:\\Users\\SAI\\OneDrive\\Desktop\\User Mangement\\config\\db.js:25:12\n    at new Promise (<anonymous>)\n    at Object.run (C:\\Users\\SAI\\OneDrive\\Desktop\\User Mangement\\config\\db.js:24:32)\n    at Database.<anonymous> (C:\\Users\\SAI\\OneDrive\\Desktop\\User Mangement\\config\\db.js:66:29)","timestamp":"2025-12-16 15:44:43"}
+{"level":"info","message":"Server running in development mode on port 3000","timestamp":"2025-12-16 15:48:36"}
+{"level":"info","message":"Access endpoints at: http://localhost:3000","timestamp":"2025-12-16 15:48:36"}
+{"level":"info","message":"Connected to the SQLite database at C:\\Users\\SAI\\OneDrive\\Desktop\\User Mangement\\database\\user-management.db.","timestamp":"2025-12-16 15:48:36"}
+{"level":"info","message":"Managers table checked/created.","timestamp":"2025-12-16 15:48:36"}
+{"level":"info","message":"Users table checked/created.","timestamp":"2025-12-16 15:48:36"}
+{"level":"info","message":"Manager prefilled with ID: 5a67b8c9-d0e1-4f23-8456-c789a0b1c2d3","timestamp":"2025-12-16 15:48:36"}
+{"errors":[{"key":"full_name","message":"full_name is required."},{"key":"mob_num","message":"mob_num is required."},{"key":"pan_num","message":"pan_num is required."},{"key":"manager_id","message":"manager_id is required."}],"level":"error","message":"Validation failed for /create_user","payload":{"data":{"user_id":"..."},"message":"User created successfully.","status":"success"},"timestamp":"2025-12-16 15:52:11"}
+{"level":"info","message":"Server running in development mode on port 3000","timestamp":"2025-12-16 15:55:56"}
+{"level":"info","message":"Access endpoints at: http://localhost:3000","timestamp":"2025-12-16 15:55:56"}
+{"level":"info","message":"Connected to the SQLite database at C:\\Users\\SAI\\OneDrive\\Desktop\\User Mangement\\database\\user-management.db.","timestamp":"2025-12-16 15:55:56"}
+{"level":"info","message":"Managers table checked/created.","timestamp":"2025-12-16 15:55:56"}
+{"level":"info","message":"Users table checked/created.","timestamp":"2025-12-16 15:55:56"}
+{"level":"warn","message":"Manager check failed: Manager ID 5a67b8c9-d0e1-4f23-8456-c789a0b1c2d3 is inactive or does not exist.","timestamp":"2025-12-16 15:57:44"}
+{"level":"info","message":"Server running in development mode on port 3000","timestamp":"2025-12-17 09:34:30"}
+{"level":"info","message":"Access endpoints at: http://localhost:3000","timestamp":"2025-12-17 09:34:30"}
+{"level":"info","message":"Connected to the SQLite database at C:\\Users\\SAI\\OneDrive\\Desktop\\User Mangement\\database\\user-management.db.","timestamp":"2025-12-17 09:34:30"}
+{"level":"info","message":"Managers table checked/created.","timestamp":"2025-12-17 09:34:30"}
+{"level":"info","message":"Users table checked/created.","timestamp":"2025-12-17 09:34:30"}
+{"level":"warn","message":"Manager check failed: Manager ID 5a67b8c9-d0e1-4f23-8456-c789a0b1c2d3 is inactive or does not exist.","timestamp":"2025-12-17 09:34:55"}
+{"level":"warn","message":"Manager check failed: Manager ID 5a67b8c9-d0e1-4f23-8456-c789a0b1c2d3 is inactive or does not exist.","timestamp":"2025-12-17 09:35:43"}
+{"level":"warn","message":"Manager check failed: Manager ID 5a67b8c9-d0e1-4f23-8456-c789a0b1c2d3 is inactive or does not exist.","timestamp":"2025-12-17 09:35:44"}
+{"level":"info","message":"Server running in development mode on port 3000","timestamp":"2025-12-17 10:07:51"}
+{"level":"info","message":"Access endpoints at: http://localhost:3000","timestamp":"2025-12-17 10:07:51"}
+{"level":"info","message":"Connected to the SQLite database at C:\\Users\\SAI\\OneDrive\\Desktop\\User Mangement\\database\\user-management.db.","timestamp":"2025-12-17 10:07:51"}
+{"level":"info","message":"Managers table checked/created.","timestamp":"2025-12-17 10:07:51"}
+{"level":"info","message":"Users table checked/created.","timestamp":"2025-12-17 10:07:51"}
+{"level":"info","message":"Attempting to retrieve users with filters: {\"manager_id\":\"5a67b8c9-d0e1-4f23-8456-c789a0b1c2d3\"}","timestamp":"2025-12-17 10:07:59"}
+{"level":"warn","message":"Manager check failed: Manager ID 5a67b8c9-d0e1-4f23-8456-c789a0b1c2d3 is inactive or does not exist.","timestamp":"2025-12-17 10:35:14"}
+{"level":"warn","message":"Manager check failed: Manager ID 5a67b8c9-d0e1-4f23-8456-c789a0b1c2d3 is inactive or does not exist.","timestamp":"2025-12-17 10:38:14"}
+{"level":"warn","message":"Manager check failed: Manager ID 5a67b8c9-d0e1-4f23-8456-c789a0b1c2d3 is inactive or does not exist.","timestamp":"2025-12-17 10:41:13"}
+{"level":"warn","message":"Manager check failed: Manager ID 5a67b8c9-d0e1-4f23-8456-c789a0b1c2d3 is inactive or does not exist.","timestamp":"2025-12-17 10:41:59"}
+{"level":"warn","message":"Manager check failed: Manager ID 5a67b8c9-d0e1-4f23-8456-c789a0b1c2d3 is inactive or does not exist.","timestamp":"2025-12-17 10:43:35"}
+{"level":"warn","message":"Manager check failed: Manager ID 5a67b8c9-d0e1-4f23-8456-c789a0b1c2d3 is inactive or does not exist.","timestamp":"2025-12-17 10:44:14"}
+{"level":"info","message":"Server running in development mode on port 3000","timestamp":"2025-12-17 10:45:51"}
+{"level":"info","message":"Access endpoints at: http://localhost:3000","timestamp":"2025-12-17 10:45:51"}
+{"level":"info","message":"Connected to the SQLite database at C:\\Users\\SAI\\OneDrive\\Desktop\\User Mangement\\database\\user-management.db.","timestamp":"2025-12-17 10:45:51"}
+{"level":"info","message":"Managers table checked/created.","timestamp":"2025-12-17 10:45:51"}
+{"level":"info","message":"Users table checked/created.","timestamp":"2025-12-17 10:45:51"}
+{"level":"warn","message":"Manager check failed: Manager ID 5a67b8c9-d0e1-4f23-8456-c789a0b1c2d3 is inactive or does not exist.","timestamp":"2025-12-17 10:45:56"}
+{"level":"info","message":"Server running in development mode on port 3000","timestamp":"2025-12-17 10:46:45"}
+{"level":"info","message":"Access endpoints at: http://localhost:3000","timestamp":"2025-12-17 10:46:45"}
+{"level":"info","message":"Connected to the SQLite database at C:\\Users\\SAI\\OneDrive\\Desktop\\User Mangement\\database\\user-management.db.","timestamp":"2025-12-17 10:46:45"}
+{"level":"info","message":"Managers table checked/created.","timestamp":"2025-12-17 10:46:45"}
+{"level":"info","message":"Users table checked/created.","timestamp":"2025-12-17 10:46:45"}
+{"level":"warn","message":"Manager check failed: Manager ID 5a67b8c9-d0e1-4f23-8456-c789a0b1c2d3 is inactive or does not exist.","timestamp":"2025-12-17 10:47:02"}
+{"level":"warn","message":"Manager check failed: Manager ID 5a67b8c9-d0e1-4f23-8456-c789a0b1c2d3 is inactive or does not exist.","timestamp":"2025-12-17 10:47:18"}
+{"level":"info","message":"Server running in development mode on port 3000","timestamp":"2025-12-17 10:49:24"}
+{"level":"info","message":"Access endpoints at: http://localhost:3000","timestamp":"2025-12-17 10:49:24"}
+{"level":"info","message":"Connected to the SQLite database at C:\\Users\\SAI\\OneDrive\\Desktop\\User Mangement\\database\\user-management.db.","timestamp":"2025-12-17 10:49:24"}
+{"level":"info","message":"Managers table checked/created.","timestamp":"2025-12-17 10:49:24"}
+{"level":"info","message":"Users table checked/created.","timestamp":"2025-12-17 10:49:24"}
+{"level":"warn","message":"Manager check failed: Manager ID 5a67b8c9-d0e1-4f23-8456-c789a0b1c2d3 is inactive or does not exist.","timestamp":"2025-12-17 10:49:31"}
+{"level":"info","message":"Server running in development mode on port 3000","timestamp":"2025-12-17 10:52:02"}
+{"level":"info","message":"Access endpoints at: http://localhost:3000","timestamp":"2025-12-17 10:52:02"}
+{"level":"info","message":"Connected to the SQLite database at C:\\Users\\SAI\\OneDrive\\Desktop\\User Mangement\\database\\user-management.db.","timestamp":"2025-12-17 10:52:02"}
+{"level":"info","message":"Managers table checked/created.","timestamp":"2025-12-17 10:52:02"}
+{"level":"info","message":"Users table checked/created.","timestamp":"2025-12-17 10:52:02"}
+{"level":"warn","message":"Manager check failed: Manager ID 5a67b8c9-d0e1-4f23-8456-c789a0b1c2d3 is inactive or does not exist.","timestamp":"2025-12-17 10:52:08"}
+{"level":"info","message":"Server running in development mode on port 3000","timestamp":"2025-12-17 10:53:08"}
+{"level":"info","message":"Access endpoints at: http://localhost:3000","timestamp":"2025-12-17 10:53:08"}
+{"level":"info","message":"Connected to the SQLite database at C:\\Users\\SAI\\OneDrive\\Desktop\\User Mangement\\database\\user-management.db.","timestamp":"2025-12-17 10:53:08"}
+{"level":"info","message":"Managers table checked/created.","timestamp":"2025-12-17 10:53:08"}
+{"level":"info","message":"Users table checked/created.","timestamp":"2025-12-17 10:53:08"}
+{"level":"warn","message":"Manager check failed: Manager ID 5a67b8c9-d0e1-4f23-8456-c789a0b1c2d3 is inactive or does not exist.","timestamp":"2025-12-17 10:53:16"}
+{"level":"info","message":"Server running in development mode on port 3000","timestamp":"2025-12-17 10:54:25"}
+{"level":"info","message":"Access endpoints at: http://localhost:3000","timestamp":"2025-12-17 10:54:25"}
+{"level":"info","message":"Connected to the SQLite database at C:\\Users\\SAI\\OneDrive\\Desktop\\User Mangement\\database\\user-management.db.","timestamp":"2025-12-17 10:54:25"}
+{"level":"info","message":"Managers table checked/created.","timestamp":"2025-12-17 10:54:25"}
+{"level":"info","message":"Users table checked/created.","timestamp":"2025-12-17 10:54:25"}
+{"level":"warn","message":"Manager check failed: Manager ID 5a67b8c9-d0e1-4f23-8456-c789a0b1c2d3 is inactive or does not exist.","timestamp":"2025-12-17 10:54:31"}
+{"level":"info","message":"Server running in development mode on port 3000","timestamp":"2025-12-17 10:55:15"}
+{"level":"info","message":"Access endpoints at: http://localhost:3000","timestamp":"2025-12-17 10:55:15"}
+{"level":"info","message":"Connected to the SQLite database at C:\\Users\\SAI\\OneDrive\\Desktop\\User Mangement\\database\\user-management.db.","timestamp":"2025-12-17 10:55:15"}
+{"level":"info","message":"Managers table checked/created.","timestamp":"2025-12-17 10:55:15"}
+{"level":"info","message":"Users table checked/created.","timestamp":"2025-12-17 10:55:15"}
+{"level":"warn","message":"Manager check failed: Manager ID 5a67b8c9-d0e1-4f23-8456-c789a0b1c2d3 is inactive or does not exist.","timestamp":"2025-12-17 10:55:20"}
+{"level":"info","message":"Server running in development mode on port 3000","timestamp":"2025-12-17 10:55:55"}
+{"level":"info","message":"Access endpoints at: http://localhost:3000","timestamp":"2025-12-17 10:55:55"}
+{"level":"info","message":"Connected to the SQLite database at C:\\Users\\SAI\\OneDrive\\Desktop\\User Mangement\\database\\user-management.db.","timestamp":"2025-12-17 10:55:55"}
+{"level":"info","message":"Managers table checked/created.","timestamp":"2025-12-17 10:55:55"}
+{"level":"info","message":"Users table checked/created.","timestamp":"2025-12-17 10:55:55"}
+{"level":"info","message":"Attempting to create user: Alice Johnson","timestamp":"2025-12-17 10:56:00"}
+{"error":{"__augmented":true,"code":"SQLITE_CONSTRAINT","errno":19},"level":"error","message":"Database error during user creation: SQLITE_CONSTRAINT: NOT NULL constraint failed: Users.mob_num","timestamp":"2025-12-17 10:56:00","userData":{"full_name":"Alice Johnson","manager_id":"5a67b8c9-d0e1-4f23-8456-c789a0b1c2d3","mob_num":"+919876543210","pan_num":"APBCJ1234Z"}}
+{"body":{"full_name":"Alice Johnson","manager_id":"5a67b8c9-d0e1-4f23-8456-c789a0b1c2d3","mob_num":"+919876543210","pan_num":"APBCJ1234Z"},"level":"error","message":"Internal Server Error on POST /create_user: Internal Database Error.","stack":"Error: Internal Database Error.\n    at UserModel.create (C:\\Users\\SAI\\OneDrive\\Desktop\\User Mangement\\models\\userModel.js:35:19)\n    at async createUser (C:\\Users\\SAI\\OneDrive\\Desktop\\User Mangement\\controllers\\userController.js:16:24)","timestamp":"2025-12-17 10:56:00"}
+{"errors":[{"key":"mob_num","message":"contains an invalid value"}],"level":"error","message":"Validation failed for /create_user","payload":{"full_name":"Alice Johnson","manager_id":"5a67b8c9-d0e1-4f23-8456-c789a0b1c2d3","mob_num":"919876543210","pan_num":"APBCJ1234Z"},"timestamp":"2025-12-17 11:01:44"}
+{"level":"info","message":"Server running in development mode on port 3000","timestamp":"2025-12-17 11:07:32"}
+{"level":"info","message":"Access endpoints at: http://localhost:3000","timestamp":"2025-12-17 11:07:32"}
+{"level":"info","message":"Connected to the SQLite database at C:\\Users\\SAI\\OneDrive\\Desktop\\User Mangement\\database\\user-management.db.","timestamp":"2025-12-17 11:07:32"}
+{"level":"info","message":"Managers table checked/created.","timestamp":"2025-12-17 11:07:32"}
+{"level":"info","message":"Users table checked/created.","timestamp":"2025-12-17 11:07:32"}
+{"errors":[{"key":"mob_num","message":"contains an invalid value"}],"level":"error","message":"Validation failed for /create_user","payload":{"full_name":"Alice Johnson","manager_id":"5a67b8c9-d0e1-4f23-8456-c789a0b1c2d3","mob_num":"919876543210","pan_num":"APBCJ1234Z"},"timestamp":"2025-12-17 11:07:37"}
+{"level":"info","message":"Attempting to create user: Alice Johnson","timestamp":"2025-12-17 11:12:17"}
+{"level":"info","message":"User created successfully: e86fa807-19d5-4440-9dc4-ca4d4d06791f","timestamp":"2025-12-17 11:12:18"}

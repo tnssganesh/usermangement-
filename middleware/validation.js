@@ -110,6 +110,7 @@ const updateUserSchema = Joi.object({
  * @param {boolean} checkManager - Flag to perform the active manager check.
  */
 const validate = (schema, checkManager = false) => async (req, res, next) => {
+    
     try {
         // Use Joi to validate the request body
         const { error, value } = schema.validate(req.body, { 
@@ -132,13 +133,14 @@ const validate = (schema, checkManager = false) => async (req, res, next) => {
             });
         }
         
+        
         // --- Custom Business Logic Validation (Manager Active Check) ---
         if (checkManager && value.manager_id) {
             const managerId = value.manager_id;
             // NOTE: In a real app, this would be an async database call.
             const manager = await db.getManagerStatus(managerId); 
-            
-            if (!manager || manager.is_active !== true) {
+           // console.log(manager.is_active !== 1);
+            if (!manager || manager.is_active !== 1) {
                 logger.warn(`Manager check failed: Manager ID ${managerId} is inactive or does not exist.`);
                 return res.status(400).json({ 
                     status: 'error', 
